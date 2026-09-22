@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BIONODE '26 — 6 Hour Hackathon Cinematic Countdown</title>
+  
+  <!-- Google Fonts: Orbitron, Chakra Petch, Syncopate, Teko, Cinzel, Rajdhani, Outfit -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:ital,wght@0,400;0,600;0,700;0,800;1,700&family=Cinzel:wght@700;900&family=Orbitron:wght@600;700;800;900&family=Outfit:wght@300;400;600;800&family=Rajdhani:wght@500;600;700;800&family=Syncopate:wght@400;700&family=Teko:wght@600;700&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- Background Particle & Energy Canvas -->
+  <canvas id="bg-canvas"></canvas>
+
+  <!-- Dark Vignette Wallpaper & Grid Overlay -->
+  <div class="overlay-vignette"></div>
+  <div class="overlay-grid"></div>
+
+  <!-- Main Container -->
+  <div class="app-container">
+
+    <!-- Top Navigation / Branding Header -->
+    <header class="top-header">
+      <!-- Left Side: College Logo + Name -->
+      <div class="brand-left">
+        <div class="logo-wrapper">
+          <img src="assets/college_logo.png" alt="Bannari Amman Institute of Technology Logo" class="college-logo" />
+        </div>
+        <div class="college-info">
+          <h1 class="college-name">BANNARI AMMAN INSTITUTE OF TECHNOLOGY</h1>
+          <span class="college-tagline">STAY AHEAD • AN AUTONOMOUS INSTITUTION</span>
+        </div>
+      </div>
+
+      <!-- Right Side: Community Badge -->
+      <div class="brand-right">
+        <div class="community-badge">
+          <span class="live-dot"></span>
+          <div class="community-text">
+            <span class="badge-title">BIOINFORMATICS &amp; DATA ANALYTICS</span>
+            <span class="badge-subtitle">COMMUNITY PRESENTATION</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Stage Section -->
+    <main class="main-stage">
+      
+      <!-- Hackathon Main Banner Title -->
+      <div class="event-banner">
+        <div class="banner-badge">NATIONAL LEVEL HACKATHON</div>
+        <h2 class="event-title">BIONODE '26</h2>
+        <p class="event-subtitle">BIOHEALTH &amp; DIGITAL INNOVATION</p>
+      </div>
+
+      <!-- Main God-Tier Countdown Display Stage (Merged with Background) -->
+      <div class="countdown-card" id="countdown-card">
+        
+        <!-- SVG Radial Progress Ring with Metallic Gradient -->
+        <svg class="progress-ring" viewBox="0 0 400 400">
+          <defs>
+            <linearGradient id="ring-gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#ffd700" />
+              <stop offset="50%" stop-color="#00f0ff" />
+              <stop offset="100%" stop-color="#2563eb" />
+            </linearGradient>
+          </defs>
+          <circle class="ring-bg" cx="200" cy="200" r="180"></circle>
+          <circle class="ring-progress" id="ring-progress" cx="200" cy="200" r="180"></circle>
+        </svg>
+
+        <!-- Time Digits Container -->
+        <div class="time-display-wrapper">
+          <div class="time-segments">
+            
+            <!-- Hours -->
+            <div class="time-block">
+              <span class="digit-glow" id="hours">06</span>
+              <span class="time-label">HOURS</span>
+            </div>
+
+            <div class="time-separator">:</div>
+
+            <!-- Minutes -->
+            <div class="time-block">
+              <span class="digit-glow" id="minutes">00</span>
+              <span class="time-label">MINUTES</span>
+            </div>
+
+            <div class="time-separator">:</div>
+
+            <!-- Seconds -->
+            <div class="time-block">
+              <span class="digit-glow" id="seconds">00</span>
+              <span class="time-label">SECONDS</span>
+            </div>
+
+            <!-- Milliseconds (Optional Toggle) -->
+            <div class="time-separator ms-sep">:</div>
+            <div class="time-block ms-block" id="ms-wrapper">
+              <span class="digit-glow ms-digit" id="milliseconds">00</span>
+              <span class="time-label">MS</span>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Dynamic Status Tag -->
+        <div class="status-indicator">
+          <span class="pulse-indicator" id="status-pulse"></span>
+          <span id="status-text">READY TO START (6 HOURS)</span>
+        </div>
+
+      </div>
+
+    </main>
+
+    <!-- Bottom Ticker / Announcement Bar -->
+    <footer class="announcement-footer">
+      <div class="ticker-badge">ANNOUNCEMENT</div>
+      <div class="ticker-wrapper">
+        <div class="ticker-content" id="ticker-text">
+          🚀 Welcome Hackers to BIONODE '26! • 6 Hours to build the future of BioHealth & Digital Innovation • Wifi SSID: BIT_EVENT_5G • Mentors available in Hall A & B • Submissions close sharp at 6 Hours!
+        </div>
+      </div>
+    </footer>
+
+    <!-- Floating Organizers Control Dock (Autohides in Stage Mode) -->
+    <div class="control-dock" id="control-dock">
+      <button class="dock-btn primary-btn" id="btn-toggle" title="Play / Pause (Space)">
+        <svg class="icon-play" viewBox="0 0 24 24"><path fill="currentColor" d="M8 5v14l11-7z"/></svg>
+        <svg class="icon-pause hidden" viewBox="0 0 24 24"><path fill="currentColor" d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
+        <span id="btn-toggle-label">START COUNTDOWN</span>
+      </button>
+
+      <button class="dock-btn" id="btn-reset" title="Reset to 6 Hours (R)">
+        <svg viewBox="0 0 24 24"><path fill="currentColor" d="M17.65 6.35A7.958 7.958 0 0 0 12 4c-4.42 0-7.99 3.58-7.99 8s3.57 8 7.99 8c3.73 0 6.84-2.55 7.73-6h-2.08A5.99 5.99 0 0 1 12 18c-3.31 0-6-2.69-6-6s2.69-6 6-6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z"/></svg>
+        <span>RESET (6h)</span>
+      </button>
+
+      <div class="dock-divider"></div>
+
+      <button class="dock-btn" id="btn-add15" title="Add 15 Minutes">
+        <span>+15m</span>
+      </button>
+
+      <button class="dock-btn" id="btn-sub15" title="Subtract 15 Minutes">
+        <span>-15m</span>
+      </button>
+
+      <button class="dock-btn" id="btn-custom" title="Set Custom Time">
+        <svg viewBox="0 0 24 24"><path fill="currentColor" d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"/></svg>
+        <span>SET TIME</span>
+      </button>
+
+      <div class="dock-divider"></div>
+
+      <button class="dock-btn" id="btn-sound" title="Toggle Sound FX (M)">
+        <svg class="icon-sound-on" viewBox="0 0 24 24"><path fill="currentColor" d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg>
+        <svg class="icon-sound-off hidden" viewBox="0 0 24 24"><path fill="currentColor" d="M16.5 12c0-1.77-1.02-3.29-2.5-4.03v2.21l2.45 2.45c.03-.2.05-.41.05-.63zm2.5 0c0 .94-.2 1.82-.54 2.64l1.51 1.51C20.63 14.91 21 13.5 21 12c0-4.28-2.99-7.86-7-8.77v2.06c2.89.86 5 3.54 5 6.71zM4.27 3L3 4.27 7.73 9H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06c1.38-.31 2.63-.95 3.69-1.81L19.73 21 21 19.73l-9-9L4.27 3zM12 4L9.91 6.09 12 8.18V4z"/></svg>
+        <span>AUDIO</span>
+      </button>
+
+      <button class="dock-btn" id="btn-ms" title="Toggle Milliseconds">
+        <span>.MS</span>
+      </button>
+
+      <button class="dock-btn" id="btn-fullscreen" title="Fullscreen Presentation Stage (F)">
+        <svg viewBox="0 0 24 24"><path fill="currentColor" d="M7 14H5v5h5v-2H7v-3zm-2-4h2V7h3V5H5v5zm12 7h-3v2h5v-5h-2v3zM14 5v2h3v3h2V5h-5z"/></svg>
+        <span>STAGE</span>
+      </button>
+    </div>
+
+  </div>
+
+  <!-- Modal for Custom Time Input -->
+  <div class="modal-overlay hidden" id="time-modal">
+    <div class="modal-card">
+      <h3 class="modal-title">SET CUSTOM HACKATHON TIME</h3>
+      <p class="modal-desc">Enter the remaining duration for the timer:</p>
+      
+      <div class="modal-inputs">
+        <div class="input-group">
+          <input type="number" id="input-hours" min="0" max="99" value="6" />
+          <label>Hours</label>
+        </div>
+        <span class="modal-sep">:</span>
+        <div class="input-group">
+          <input type="number" id="input-minutes" min="0" max="59" value="00" />
+          <label>Minutes</label>
+        </div>
+        <span class="modal-sep">:</span>
+        <div class="input-group">
+          <input type="number" id="input-seconds" min="0" max="59" value="00" />
+          <label>Seconds</label>
+        </div>
+      </div>
+
+      <div class="modal-actions">
+        <button class="modal-btn secondary" id="modal-cancel">CANCEL</button>
+        <button class="modal-btn primary" id="modal-apply">APPLY TIME</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
